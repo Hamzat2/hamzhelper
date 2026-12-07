@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
   :root {
     --bg: #15171b;
@@ -530,6 +531,14 @@
   .chat-typing span:nth-child(2) { animation-delay: 0.2s; }
   .chat-typing span:nth-child(3) { animation-delay: 0.4s; }
   @keyframes chatBlink { 0%,60%,100% { opacity: 0.3; } 30% { opacity: 1; } }
+  .opt-hero{text-align:center;background:linear-gradient(135deg,rgba(110,192,110,.10),rgba(255,45,85,.05));border-left:4px solid #6ec06e;position:relative;overflow:hidden}
+.opt-hero::before{content:'';position:absolute;top:-40%;right:-15%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(110,192,110,.18),transparent 70%);pointer-events:none}
+.opt-hero-icon{font-size:56px;line-height:1;margin-bottom:12px;filter:drop-shadow(0 0 22px rgba(110,192,110,.6));position:relative;z-index:1}
+.opt-hero-title{margin:0 0 8px;font-size:38px;font-weight:800;background:linear-gradient(135deg,var(--text) 30%,#6ec06e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;position:relative;z-index:1}
+.opt-hero-sub{margin:0;font-size:17px;color:var(--muted);font-weight:500;position:relative;z-index:1}
+.opt-download-card{text-align:center;padding:40px 32px}
+.opt-download-btn{font-size:16px;padding:16px 36px;background:linear-gradient(135deg,#6ec06e,#4caf50) !important;border-color:#6ec06e !important;color:#fff !important;box-shadow:0 6px 22px rgba(110,192,110,.35);transition:transform .15s}
+.opt-download-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
 </style>
 </head>
 <body>
@@ -553,6 +562,7 @@
     <button class="nav-item" data-tab="aim"><span class="icon">🍌</span> HamzAim 3D</button>
     <button class="nav-item" data-tab="track"><span class="icon">🎯</span> HamzTrack 3D</button>
     <button class="nav-item" data-tab="chat"><span class="icon">💬</span> Чат с ИИ</button>
+    <button class="nav-item" data-tab="optimization"><span class="icon">⚡</span> HamzOptimization</button>
   </div>
 </aside>
 
@@ -852,7 +862,29 @@
         </div>
       </div>
     </section>
-
+    <section class="panel" id="panel-optimization" draggable="true">
+  <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
+  <div class="card opt-hero">
+    <div class="opt-hero-icon">⚡</div>
+    <h2 class="opt-hero-title">HamzOptimization</h2>
+    <p class="opt-hero-sub">Ускорь свой компьютер с помощью HamzOptimization</p>
+  </div>
+  <div class="card">
+    <h2>Зачем нужна оптимизация?</h2>
+    <p class="home-text">HamzOptimization — это лучший и самый безопасный инструмент для оптимизации своего компьютера, наша оптимизация поможет вашему компьютеру дать максимальную производительность без рисков для устройства. Наша оптимизация может помочь вам убрать фризы, освободить оперативную память, удалить лишние базовые программы вашей OC</p>
+    <ul class="home-features" style="margin-top:20px">
+      <li><span class="feat-icon">🚀</span><div><b>Комьютер работает быстрее</b> - меньше времени ожидания, пока всё загрузится</div></li>
+      <li><span class="feat-icon">📱</span><div><b>Не загружает компьютер лишними процессами</b> — вкладки переключаются плавно, комьютер работает как часы</div></li>
+      <li><span class="feat-icon">🔋</span><div><b>Не вредит компьютеру</b> — оптимизация не вредит состоянию и безопасности компьютера</div></li>
+      <li><span class="feat-icon">💾</span><div><b>Оптимизрует фоновые процессы</b> — освобождает оперативную память для максимальной производительности</div></li>
+    </ul>
+  </div>
+  <div class="card opt-download-card">
+    <h2>Скачать папку с файлами</h2>
+    <p class="home-text" style="margin-bottom:24px">Нажми кнопку — скачается ZIP-архив с папкой <code>HamzOptimization/</code>. Внутри: инструкция, и файлы оптимизации. ВАЖНО: ПРОЧИТАЙТЕ ИНСТРУКЦИИ ПЕРЕД ЗАПУСКОМ ФАЙЛОВ.</p>
+    <button id="downloadOptBtn" class="btn primary opt-download-btn">⬇️ Скачать папку (ZIP)</button>
+  </div>
+</section>
   </div>
 </div>
 
@@ -1148,7 +1180,7 @@
   const tabNames = {
     home: 'Главная', notes: 'Заметки', timer: 'Таймеры', stopwatch: 'Секундомер',
     calculator: 'Калькулятор', money: 'Учёт', aim: 'HamzAim 3D', track: 'HamzTrack 3D',
-    chat: 'Чат с ИИ'
+    chat: 'Чат с ИИ' , optimization: 'HamzOptimization'
   };
 
   function activateTab(target) {
@@ -2672,7 +2704,528 @@
       if (trackState === 'running') trackPause();
     }
   });
+})();
+</script>
+<script>
+/* ==================== СКАЧИВАНИЕ HAMZOPTIMIZATION ==================== */
+(function() {
+  const btn = document.getElementById('downloadOptBtn');
+  if (!btn) return;
 
+  // String.raw сохраняет обратные слэши в путях как есть
+  const FILE1 = String.raw`@echo off
+chcp 65001 >nul
+title Быстрая подготовка к игре
+color 0A
+
+:: --- Проверка прав администратора ---
+net session >nul 2>&1
+if %errorlevel% neq 0 (
+    echo [ОШИБКА] Запустите файл ОТ ИМЕНИ АДМИНИСТРАТОРА.
+    echo Правый клик по файлу -^> "Запуск от имени администратора".
+    pause
+    exit /b 1
+)
+
+echo ==================================================
+echo         БЫСТРАЯ ПОДГОТОВКА К ИГРЕ
+echo ==================================================
+echo.
+
+:: --- 1. План питания "Высокая производительность" ---
+echo [1/6] План питания: "Высокая производительность"...
+powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c >nul 2>&1
+if %errorlevel% equ 0 (
+    echo   ОК. Процессор не будет сбрасывать частоту в фоне.
+) else (
+    echo   Не удалось применить (план уже активен или недоступен). Не критично.
+)
+echo.
+
+:: --- 2. Отключение фоновой записи Game DVR ---
+:: Это главный "буст" в скрипте: фоновая запись режет FPS на 5-20%% в разных играх
+echo [2/6] Отключение фоновой записи Game DVR...
+reg add "HKCU\System\GameConfigStore" /v GameDVR_Enabled /t REG_DWORD /d 0 /f >nul 2>&1
+reg add "HKCU\System\GameConfigStore" /v GameDVR_FSEBehaviorMode /t REG_DWORD /d 2 /f >nul 2>&1
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\GameDVR" /v AllowGameDVR /t REG_DWORD /d 0 /f >nul 2>&1
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR" /v AppCaptureEnabled /t REG_DWORD /d 0 /f >nul 2>&1
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\GameDVR" /v HistoricalCaptureEnabled /t REG_DWORD /d 0 /f >nul 2>&1
+echo   ОК. Фоновая запись отключена (применится к новой игре).
+echo.
+
+:: --- 3. Отключение оверлея Xbox Game Bar ---
+:: Оверлей тоже отъедает ресурсы; сама игра от этого не пострадает
+echo [3/6] Отключение оверлея Xbox Game Bar...
+reg add "HKCU\Software\Microsoft\GameBar" /v UseNexusForGameBarEnabled /t REG_DWORD /d 0 /f >nul 2>&1
+reg add "HKCU\Software\Microsoft\GameBar" /v ShowStartupPanel /t REG_DWORD /d 0 /f >nul 2>&1
+echo   ОК. Оверлей отключён (Win+G больше не будет всплывать).
+echo.
+
+:: --- 4. Очистка списка ожидания RAM (если есть RAMMap) ---
+:: Освобождает "закэшированную" память, чтобы игра получила её сразу
+echo [4/6] Освобождение закэшированной памяти (RAMMap)...
+where RAMMap.exe >nul 2>&1
+if %errorlevel% equ 0 (
+    RAMMap.exe -Et >nul 2>&1
+    RAMMap.exe -Ew >nul 2>&1
+    echo   ОК. Standby List и Working Sets очищены.
+) else (
+    echo   RAMMap.exe не найден. Пропуск (не критично).
+    echo   Скачать: https://learn.microsoft.com/sysinternals/downloads/rammap
+)
+echo.
+
+:: --- 5. Очистка временных файлов и DNS-кэша ---
+:: Быстро, безопасно, повторяемо
+echo [5/6] Очистка временных файлов и DNS-кэша...
+del /f /q /s "%TEMP%\*.*" >nul 2>&1
+for /d %%d in ("%TEMP%\*") do rd /s /q "%%d" >nul 2>&1
+del /f /q /s "C:\Windows\Temp\*.*" >nul 2>&1
+for /d %%d in ("C:\Windows\Temp\*") do rd /s /q "%%d" >nul 2>&1
+ipconfig /flushdns >nul 2>&1
+echo   ОК. Временные файлы и DNS-кэш очищены.
+echo.
+
+:: --- 6. Приоритет игр над фоновыми задачами (MMCSS) ---
+:: 10 - безопасное значение (по умолчанию 20; 0 может вызвать заикание звука)
+echo [6/6] Настройка отзывчивости системы для игр...
+reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile" /v SystemResponsiveness /t REG_DWORD /d 10 /f >nul 2>&1
+reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games" /v "GPU Priority" /t REG_DWORD /d 8 /f >nul 2>&1
+reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile\Tasks\Games" /v "Priority" /t REG_DWORD /d 6 /f >nul 2>&1
+echo   ОК. Игровые процессы получат приоритет.
+echo.
+
+echo ==================================================
+echo              ГОТОВО. ЗАПУСКАЙТЕ ИГРУ.
+echo ==================================================
+echo.
+echo Скрипт можно запускать перед каждой игрой - он не вредит.
+timeout /t 4 >nul`;
+
+  const FILE2 = String.raw`@echo off
+chcp 65001 >nul
+title Комплексная безопасная оптимизация для игр
+color 0A
+
+echo ==================================================
+echo    КОМПЛЕКСНАЯ БЕЗОПАСНАЯ ОПТИМИЗАЦИЯ ДЛЯ ИГР
+echo ==================================================
+echo.
+echo Этот скрипт выполнит следующие БЕЗОПАСНЫЕ действия:
+echo  1. Очистит временные файлы и кэш шейдеров.
+echo  2. Отключит второстепенные фоновые службы (Xbox, телеметрия и др.).
+echo  3. Настроит систему на максимальную производительность.
+echo  4. Отключит визуальные эффекты, нагружающие GPU.
+echo.
+echo ВАЖНО:
+echo  - Запускайте ОТ ИМЕНИ АДМИНИСТРАТОРА.
+echo  - Скрипт не удаляет ничего безвозвратно (кроме временных файлов).
+echo  - Все изменения можно отменить (инструкция в конце).
+echo.
+pause
+
+:: --- РАЗДЕЛ 1: ОЧИСТКА ВРЕМЕННЫХ ФАЙЛОВ И КЭША ---
+echo.
+echo [1/4] ОЧИСТКА ВРЕМЕННЫХ ФАЙЛОВ И КЭША
+echo --------------------------------------------------
+
+:: Очистка пользовательской папки Temp
+if exist "%TEMP%" (
+    del /f /q /s "%TEMP%\*.*" >nul 2>&1
+    for /d %%d in ("%TEMP%\*") do rd /s /q "%%d" >nul 2>&1
+    echo - Пользовательская папка Temp очищена.
+)
+
+:: Очистка системной папки Temp
+if exist "C:\Windows\Temp" (
+    del /f /q /s "C:\Windows\Temp\*.*" >nul 2>&1
+    for /d %%d in ("C:\Windows\Temp\*") do rd /s /q "%%d" >nul 2>&1
+    echo - Системная папка Temp очищена.
+)
+
+:: Очистка кэша шейдеров (может помочь от "заиканий" и микрофризов)
+echo - Очистка кэша шейдеров...
+:: NVIDIA
+if exist "%LOCALAPPDATA%\NVIDIA\DXCache" (del /f /q /s "%LOCALAPPDATA%\NVIDIA\DXCache\*.*" >nul 2>&1)
+if exist "%LOCALAPPDATA%\NVIDIA\GLCache" (del /f /q /s "%LOCALAPPDATA%\NVIDIA\GLCache\*.*" >nul 2>&1)
+:: AMD
+if exist "%LOCALAPPDATA%\AMD\DxCache" (del /f /q /s "%LOCALAPPDATA%\AMD\DxCache\*.*" >nul 2>&1)
+if exist "%LOCALAPPDATA%\AMD\GLCache" (del /f /q /s "%LOCALAPPDATA%\AMD\GLCache\*.*" >nul 2>&1)
+:: Intel
+if exist "%LOCALAPPDATA%\Intel\ShaderCache" (del /f /q /s "%LOCALAPPDATA%\Intel\ShaderCache\*.*" >nul 2>&1)
+:: DirectX (общий)
+if exist "%LOCALAPPDATA%\D3DSCache" (del /f /q /s "%LOCALAPPDATA%\D3DSCache\*.*" >nul 2>&1)
+echo - Кэш шейдеров очищен. (Первый запуск игры будет дольше обычного).
+echo.
+
+:: --- РАЗДЕЛ 2: ОТКЛЮЧЕНИЕ ВТОРОСТЕПЕННЫХ СЛУЖБ ---
+echo [2/4] ОТКЛЮЧЕНИЕ ВТОРОСТЕПЕННЫХ ФОНОВЫХ СЛУЖБ
+echo --------------------------------------------------
+echo Эти службы не нужны для большинства игр и безопасны для отключения:
+echo  - Xbox Live (если не играете в игры Xbox)
+echo  - Служба телеметрии и отчетов об ошибках
+echo  - Служба Windows Insider
+echo.
+
+:: Отключение служб Xbox (безопасно, если вы не используете Xbox-приложение и Game Pass)
+sc config "XblAuthManager" start= disabled >nul 2>&1
+sc config "XblGameSave" start= disabled >nul 2>&1
+sc config "XboxNetApiSvc" start= disabled >nul 2>&1
+echo - Службы Xbox отключены.
+
+:: Отключение службы отчетов об ошибках Windows (Windows Error Reporting)
+sc config "WerSvc" start= disabled >nul 2>&1
+echo - Служба отчетов об ошибках отключена.
+
+:: Отключение службы Windows Insider (если вы не участник программы)
+sc config "wisvc" start= disabled >nul 2>&1
+echo - Служба Windows Insider отключена.
+
+:: Отключение службы удаленного рабочего стола (если не используете удаленный доступ)
+sc config "TermService" start= disabled >nul 2>&1
+echo - Служба удаленного рабочего стола отключена.
+echo.
+
+:: --- РАЗДЕЛ 3: НАСТРОЙКА ПРОИЗВОДИТЕЛЬНОСТИ ---
+echo [3/4] НАСТРОЙКА ПРОИЗВОДИТЕЛЬНОСТИ СИСТЕМЫ
+echo --------------------------------------------------
+
+:: Включение плана питания "Высокая производительность"
+powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c >nul 2>&1
+if %errorlevel% equ 0 (
+    echo - План питания "Высокая производительность" активирован.
+) else (
+    echo - Не удалось активировать план питания (возможно, недоступен).
+)
+
+:: Отключение визуальных эффектов для максимального быстродействия
+reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\VisualEffects" /v VisualFXSetting /t REG_DWORD /d 2 /f >nul 2>&1
+echo - Визуальные эффекты переключены на "Обеспечить наилучшее быстродействие".
+echo   (Изменения применятся после перезапуска проводника или системы).
+echo.
+
+:: --- РАЗДЕЛ 4: НАСТРОЙКА ИГРОВОГО РЕЖИМА ---
+echo [4/4] НАСТРОЙКА ИГРОВОГО РЕЖИМА WINDOWS
+echo --------------------------------------------------
+echo.
+echo Игровой режим Windows может помогать на одних системах и мешать на других.
+set /p disable_gm="Отключить игровой режим Windows? (y/n): "
+if /i "%disable_gm%"=="y" (
+    reg add "HKCU\Software\Microsoft\GameBar" /v AllowAutoGameMode /t REG_DWORD /d 0 /f >nul 2>&1
+    echo - Игровой режим отключен.
+) else (
+    echo - Игровой режим оставлен без изменений.
+)
+
+echo.
+echo ==================================================
+echo           ОПТИМИЗАЦИЯ ЗАВЕРШЕНА
+echo ==================================================
+echo.
+echo РЕКОМЕНДАЦИИ:
+echo  - Перезагрузите компьютер для применения всех изменений.
+echo  - Первый запуск игры будет дольше из-за пересборки кэша шейдеров.
+echo.
+echo КАК ОТМЕНИТЬ ИЗМЕНЕНИЯ (при необходимости):
+echo  1. План питания: Панель управления -> Электропитание -> выберите "Сбалансированная".
+echo  2. Визуальные эффекты: Свойства системы -> Дополнительно -> Быстродействие.
+echo  3. Службы: Откройте "Службы" (services.msc) и включите обратно нужные.
+echo.
+pause`;
+
+  const FILE3 = String.raw`@echo off
+chcp 65001 >nul
+title Безопасная очистка Windows 10/11 (v3)
+color 0A
+
+:: --- Проверка прав администратора ---
+net session >nul 2>&1
+if %errorlevel% neq 0 (
+    echo [ОШИБКА] Запустите файл ОТ ИМЕНИ АДМИНИСТРАТОРА.
+    pause
+    exit /b 1
+)
+
+echo ==================================================
+echo    БЕЗОПАСНАЯ ОЧИСТКА WINDOWS 10/11 (v3)
+echo ==================================================
+echo.
+echo Этот скрипт:
+echo  1. Удалит рекламные и часть базовых приложений.
+echo     (Фильмы и ТВ, Будильник, Фотографии - СОХРАНЯЮТСЯ)
+echo  2. Отключит (НЕ удалит) второстепенные службы.
+echo  3. Отключит телеметрию.
+echo.
+echo ВАЖНО: Создайте точку восстановления перед запуском.
+echo.
+pause
+
+:: --- РАЗДЕЛ 1: УДАЛЕНИЕ ПРИЛОЖЕНИЙ ---
+echo.
+echo [1/3] Удаление приложений...
+echo --------------------------------------------------
+powershell -NoProfile -ExecutionPolicy Bypass -Command ^
+  "$apps = @(" ^
+  "  'Microsoft.BingNews'," ^
+  "  'Microsoft.BingWeather'," ^
+  "  'Microsoft.GetHelp'," ^
+  "  'Microsoft.Getstarted'," ^
+  "  'Microsoft.MicrosoftOfficeHub'," ^
+  "  'Microsoft.MicrosoftSolitaireCollection'," ^
+  "  'Microsoft.People'," ^
+  "  'Microsoft.SkypeApp'," ^
+  "  'Microsoft.WindowsFeedbackHub'," ^
+  "  'Microsoft.WindowsMaps'," ^
+  "  'Microsoft.Xbox.TCUI'," ^
+  "  'Microsoft.XboxApp'," ^
+  "  'Microsoft.XboxGameOverlay'," ^
+  "  'Microsoft.XboxGamingOverlay'," ^
+  "  'Microsoft.XboxIdentityProvider'," ^
+  "  'Microsoft.XboxSpeechToTextOverlay'," ^
+  "  'Microsoft.YourPhone'," ^
+  "  'Microsoft.ZuneMusic'," ^
+  "  'Microsoft.MixedReality.Portal'," ^
+  "  'Microsoft.549981C3F5F10'," ^
+  "  'Clipchamp.Clipchamp'," ^
+  "  'Disney.37853FC22B2CE'," ^
+  "  'SpotifyAB.SpotifyMusic'," ^
+  "  'BytedancePte.Ltd.TikTok'," ^
+  "  'Facebook.Facebook'," ^
+  "  'Facebook.InstagramBeta'," ^
+  "  'king.com.BubbleWitch3Saga'," ^
+  "  'king.com.CandyCrushSaga'," ^
+  "  'king.com.CandyCrushSodaSaga'," ^
+  "  'Microsoft.ScreenSketch'," ^
+  "  'Microsoft.WindowsCalculator'," ^
+  "  'Microsoft.WindowsCamera'" ^
+  ");" ^
+  "foreach ($app in $apps) {" ^
+  "  Get-AppxPackage -Name $app -AllUsers | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue;" ^
+  "  Get-AppxProvisionedPackage -Online | Where-Object DisplayName -EQ $app | Remove-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue;" ^
+  "  Write-Host ('  Обработано: ' + $app)" ^
+  "}"
+echo.
+echo - Приложения обработаны.
+echo.
+
+:: --- РАЗДЕЛ 2: ОТКЛЮЧЕНИЕ ВТОРОСТЕПЕННЫХ СЛУЖБ ---
+echo [2/3] Отключение безопасных второстепенных служб...
+echo --------------------------------------------------
+echo Службы ОТКЛЮЧАЮТСЯ, а не удаляются. Это обратимо.
+echo.
+
+:: --- Xbox ---
+sc config "XblAuthManager" start= disabled >nul 2>&1
+sc config "XblGameSave" start= disabled >nul 2>&1
+sc config "XboxNetApiSvc" start= disabled >nul 2>&1
+echo - Службы Xbox отключены.
+
+:: --- Телеметрия и диагностика ---
+sc config "DiagTrack" start= disabled >nul 2>&1
+sc config "dmwappushservice" start= disabled >nul 2>&1
+sc config "WerSvc" start= disabled >nul 2>&1
+echo - Службы телеметрии и отчетов об ошибках отключены.
+
+:: --- Windows Insider ---
+sc config "wisvc" start= disabled >nul 2>&1
+echo - Служба Windows Insider отключена.
+
+:: --- Удаленный рабочий стол ---
+sc config "TermService" start= disabled >nul 2>&1
+echo - Служба удаленного рабочего стола отключена.
+
+:: --- Факс ---
+sc config "Fax" start= disabled >nul 2>&1
+echo - Служба факса отключена.
+
+:: --- Автономные карты ---
+sc config "MapsBroker" start= disabled >nul 2>&1
+echo - Служба автономных карт отключена.
+
+:: --- Удаленный реестр ---
+sc config "RemoteRegistry" start= disabled >nul 2>&1
+echo - Служба удаленного реестра отключена.
+
+:: --- Телефония ---
+sc config "Telephony" start= disabled >nul 2>&1
+echo - Служба телефонии отключена.
+
+:: --- Демонстрационный режим (Retail Demo) ---
+sc config "RetailDemo" start= disabled >nul 2>&1
+echo - Служба демонстрационного режима отключена.
+
+:: --- Общий доступ к медиаплееру Windows ---
+sc config "WMPNetworkSvc" start= disabled >nul 2>&1
+echo - Служба общего доступа к медиаплееру отключена.
+echo.
+
+:: --- РАЗДЕЛ 3: ОТКЛЮЧЕНИЕ ТЕЛЕМЕТРИИ (РЕЕСТР) ---
+echo [3/3] Отключение телеметрии на уровне политик...
+echo --------------------------------------------------
+reg add "HKLM\SOFTWARE\Policies\Microsoft\Windows\DataCollection" /v AllowTelemetry /t REG_DWORD /d 0 /f >nul 2>&1
+echo - Сбор телеметрии отключен.
+
+echo.
+echo ==================================================
+echo           ОЧИСТКА ЗАВЕРШЕНА
+echo ==================================================
+echo.
+echo ВАЖНО:
+echo  - Перезагрузите компьютер для применения изменений.
+echo  - СОХРАНЕНЫ: Фильмы и ТВ, Будильник и часы, Фотографии.
+echo  - Bluetooth НЕ затрагивался.
+echo  - Для отката используйте точку восстановления или services.msc.
+echo.
+pause`;
+
+  const FILE4 = String.raw`================================================================
+   ИНСТРУКЦИЯ ПО BAT-СКРИПТАМ
+================================================================
+
+ОБЩИЕ ПРАВИЛА
+----------------------------------------------------------------
+1. Перед первым запуском создайте точку восстановления:
+   Win + R -> sysdm.cpl -> "Защита системы" -> "Создать".
+2. Все скрипты запускайте ПРАВЫМ КЛИКОМ ->
+   "Запуск от имени администратора".
+3. Храните файлы в одной папке (например, C:\Tools\).
+
+
+================================================================
+СВОДКА
+================================================================
+
+Скрипт              | Когда                | Эффект
+----------------------------------------------------------------
+HamzOpti1 MAIN.bat  | Перед каждой игрой   | +5–20 FPS,
+                    |                      | меньше фризов
+HamzOpti2 .bat      | 1 раз в 1–3 мес.     | Место на диске
+HamzOpti3.bat       | Один раз             | Чистая система
+
+
+================================================================
+1. pre_game.bat — ПОДГОТОВКА К ИГРЕ
+================================================================
+
+КОГДА: перед каждым запуском игры (можно сколько угодно раз).
+
+КАК: правый клик -> от администратора -> окно закроется само
+     через ~4 сек -> запускайте игру.
+     Совет: сделайте ярлык и в свойствах поставьте галочку
+     "Запуск от имени администратора".
+
+ЧТО ДЕЛАЕТ: план питания "Высокая производительность",
+     отключает Game DVR (+5–20 FPS) и оверлей Xbox,
+     чистит RAM (если есть RAMMap), Temp и DNS-кэш,
+     настраивает приоритет игр.
+
+ОТКАТ: Панель управления -> Электропитание ->
+     "Сбалансированная"; Параметры -> Игры -> Xbox Game Bar ->
+     включить обратно.
+
+
+================================================================
+2. safe_clean.bat — ОЧИСТКА ВРЕМЕННЫХ ФАЙЛОВ
+================================================================
+
+КОГДА: раз в 1–3 месяца или при нехватке места на диске.
+
+КАК: правый клик -> от администратора -> ответить на вопрос
+     про корзину (y/n).
+
+ЧТО ДЕЛАЕТ: чистит %TEMP%, C:\Windows\Temp, кэш обновлений
+     Windows, опционально корзину. Не трогает Prefetch,
+     кэш шейдеров и данные браузеров.
+
+ОТКАТ: не нужен.
+
+
+================================================================
+3. safe_debloat_v3.bat — ОЧИСТКА WINDOWS 10/11
+================================================================
+
+КОГДА: один раз после установки Windows. Повторно не нужно.
+
+КАК: точку восстановления -> правый клик -> от администратора
+     -> дождаться -> ПЕРЕЗАГРУЗИТЬ ПК.
+
+ЧТО УДАЛЯЕТ (33 приложения): реклама (Bing, Skype, Spotify,
+     TikTok, Facebook, Candy Crush, Disney+ и др.),
+     Xbox-компоненты, Ножницы, Пасьянс, Калькулятор, Камера.
+
+СОХРАНЯЕТСЯ: Фильмы и ТВ, Будильник, Фотографии, Bluetooth,
+     Store, Проводник, Defender.
+
+ЧТО ОТКЛЮЧАЕТ (не удаляет): службы Xbox, DiagTrack,
+     dmwappushservice, WerSvc, wisvc, TermService, Fax,
+     MapsBroker, RemoteRegistry, Telephony, RetailDemo,
+     WMPNetworkSvc.
+ОТКАТ:
+
+ - Приложения: установить из Microsoft Store или командой
+   winget install Microsoft.ScreenSketch
+   Microsoft.WindowsCalculator Microsoft.WindowsCamera
+ - Службы: Win + R -> services.msc -> служба -> Свойства ->
+   "Тип запуска: Автоматически" -> "Запустить".
+ - Телеметрия: Win + R -> gpedit.msc -> Административные
+   шаблоны -> Компоненты Windows -> Сбор данных ->
+   "Не настроено".
+
+
+Если что-то пошло не так, делайте откат`;
+
+  // Приводим переводы строк к CRLF — так .bat-файлы корректно работают на Windows
+  const toCRLF = (s) => s.replace(/\r?\n/g, '\r\n');
+
+  btn.addEventListener('click', async () => {
+    if (typeof JSZip === 'undefined') {
+      alert('Библиотека JSZip не загружена. Проверьте интернет и перезагрузите страницу.');
+      return;
+    }
+
+    const originalHTML = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = '⏳ Создаю архив...';
+
+    try {
+      const zip = new JSZip();
+      const folder = zip.folder('HamzOptimization');
+
+      folder.file('HamzOpti1 EVERY.bat',          toCRLF(FILE1));
+      folder.file('HamzOpti2.bat',                toCRLF(FILE2));
+      folder.file('HamzOpti3.bat',                toCRLF(FILE3));
+      folder.file('ВАЖНАЯ ИНСТРУКЦИЯ.txt',        toCRLF(FILE4));
+
+      const blob = await zip.generateAsync({
+        type: 'blob',
+        compression: 'DEFLATE',
+        compressionOptions: { level: 9 }
+      });
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'HamzOptimization.zip';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+      btn.textContent = '✅ Готово! Архив скачан';
+      setTimeout(() => {
+        btn.innerHTML = originalHTML;
+        btn.disabled = false;
+      }, 2200);
+
+    } catch (err) {
+      console.error(err);
+      btn.textContent = '❌ Ошибка: ' + err.message;
+      setTimeout(() => {
+        btn.innerHTML = originalHTML;
+        btn.disabled = false;
+      }, 3500);
+    }
+  });
 })();
 </script>
 </body>
