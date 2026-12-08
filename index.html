@@ -9,7 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="https://js.puter.com/v2/"></script>
 <style>
   :root {
     --bg: #15171b;
@@ -450,96 +449,14 @@
   .aim-invert-row label { flex-direction: row; align-items: center; gap: 8px; cursor: pointer; }
   .aim-invert-row input[type=checkbox] { width: 16px; height: 16px; cursor: pointer; }
 
-  /* ================= ЧАТ С ИИ ================= */
-  .chat-card {
-    display: flex; flex-direction: column; gap: 16px;
-    max-width: 900px; margin: 0 auto; width: 100%;
-    height: calc(100vh - 180px); min-height: 480px;
-  }
-  .chat-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .chat-header h2 { margin: 0; }
-  .chat-messages {
-    flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
-    padding: 16px; background: var(--card-2); border: 1px solid var(--line); border-radius: 14px;
-    min-height: 200px;
-  }
-  .chat-msg { display: flex; gap: 10px; align-items: flex-start; max-width: 85%; position: relative; }
-  .chat-msg.user { align-self: flex-end; flex-direction: row-reverse; }
-  .chat-msg.bot { align-self: flex-start; }
-  .chat-bubble {
-    padding: 12px 16px; border-radius: 14px; font-size: 15px; line-height: 1.5;
-    word-break: break-word; white-space: pre-wrap; font-weight: 500;
-    position: relative; user-select: text;
-  }
-  .chat-bubble .chat-text { user-select: text; }
-  .chat-msg.user .chat-bubble { background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
-  .chat-msg.bot .chat-bubble { background: var(--card); border: 1px solid var(--line-strong); color: var(--text); border-bottom-left-radius: 4px; }
-  .chat-avatar {
-    width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
-    font-size: 18px; flex-shrink: 0; background: var(--card); border: 1px solid var(--line-strong);
-    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-  }
-  .chat-avatar.bot-avatar {
-    background: linear-gradient(135deg, #ff4567 0%, #7b1fa2 100%);
-    border: none;
-    color: #fff;
-    animation: botGlow 3s ease-in-out infinite;
-  }
-  @keyframes botGlow {
-    0%, 100% { box-shadow: 0 0 10px rgba(255, 45, 85, 0.4); }
-    50% { box-shadow: 0 0 20px rgba(123, 31, 162, 0.6); }
-  }
-  .chat-copy-btn {
-    position: absolute;
-    top: 6px;
-    right: 6px;
-    width: 24px;
-    height: 24px;
-    border-radius: 6px;
-    border: none;
-    background: rgba(255,255,255,0.08);
-    color: var(--muted);
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    padding: 0;
-    opacity: 0;
-    transition: opacity 0.15s, background 0.15s, color 0.15s;
-    z-index: 2;
-  }
-  .chat-msg:hover .chat-copy-btn { opacity: 1; }
-  .chat-copy-btn:hover { background: rgba(255,255,255,0.18); color: var(--text); }
-  .chat-msg.user .chat-copy-btn {
-    right: auto;
-    left: 6px;
-    background: rgba(255,255,255,0.22);
-    color: #fff;
-  }
-  .chat-msg.user .chat-copy-btn:hover { background: rgba(255,255,255,0.35); color: #fff; }
-  .chat-input-row { display: flex; gap: 12px; align-items: flex-end; }
-  .chat-input {
-    flex: 1; resize: none; min-height: 52px; max-height: 140px;
-    font-family: inherit; font-size: 15px; padding: 14px 18px; border-radius: 12px;
-    background: var(--card-2); color: var(--text); border: 1px solid var(--line-strong);
-    outline: none; transition: border-color 0.15s; font-weight: 500; line-height: 1.5;
-  }
-  .chat-input:focus { border-color: var(--accent); }
-  .chat-typing { display: inline-flex; gap: 4px; padding: 4px 0; }
-  .chat-typing span {
-    display: inline-block; width: 7px; height: 7px; background: var(--muted);
-    border-radius: 50%; animation: chatBlink 1.4s infinite;
-  }
-  .chat-typing span:nth-child(2) { animation-delay: 0.2s; }
-  .chat-typing span:nth-child(3) { animation-delay: 0.4s; }
-  @keyframes chatBlink { 0%,60%,100% { opacity: 0.3; } 30% { opacity: 1; } }
   .opt-hero{text-align:center;background:linear-gradient(135deg,rgba(110,192,110,.10),rgba(255,45,85,.05));border-left:4px solid #6ec06e;position:relative;overflow:hidden}
-.opt-hero::before{content:'';position:absolute;top:-40%;right:-15%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(110,192,110,.18),transparent 70%);pointer-events:none}
-.opt-hero-icon{font-size:56px;line-height:1;margin-bottom:12px;filter:drop-shadow(0 0 22px rgba(110,192,110,.6));position:relative;z-index:1}
-.opt-hero-title{margin:0 0 8px;font-size:38px;font-weight:800;background:linear-gradient(135deg,var(--text) 30%,#6ec06e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;position:relative;z-index:1}
-.opt-hero-sub{margin:0;font-size:17px;color:var(--muted);font-weight:500;position:relative;z-index:1}
-.opt-download-card{text-align:center;padding:40px 32px}
-.opt-download-btn{font-size:16px;padding:16px 36px;background:linear-gradient(135deg,#6ec06e,#4caf50) !important;border-color:#6ec06e !important;color:#fff !important;box-shadow:0 6px 22px rgba(110,192,110,.35);transition:transform .15s}
-.opt-download-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+  .opt-hero::before{content:'';position:absolute;top:-40%;right:-15%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(110,192,110,.18),transparent 70%);pointer-events:none}
+  .opt-hero-icon{font-size:56px;line-height:1;margin-bottom:12px;filter:drop-shadow(0 0 22px rgba(110,192,110,.6));position:relative;z-index:1}
+  .opt-hero-title{margin:0 0 8px;font-size:38px;font-weight:800;background:linear-gradient(135deg,var(--text) 30%,#6ec06e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;position:relative;z-index:1}
+  .opt-hero-sub{margin:0;font-size:17px;color:var(--muted);font-weight:500;position:relative;z-index:1}
+  .opt-download-card{text-align:center;padding:40px 32px}
+  .opt-download-btn{font-size:16px;padding:16px 36px;background:linear-gradient(135deg,#6ec06e,#4caf50) !important;border-color:#6ec06e !important;color:#fff !important;box-shadow:0 6px 22px rgba(110,192,110,.35);transition:transform .15s}
+  .opt-download-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
 </style>
 </head>
 <body>
@@ -562,7 +479,6 @@
     <button class="nav-item" data-tab="money"><span class="icon">₽</span> Учёт</button>
     <button class="nav-item" data-tab="aim"><span class="icon">🍌</span> HamzAim 3D</button>
     <button class="nav-item" data-tab="track"><span class="icon">🎯</span> HamzTrack 3D</button>
-    <button class="nav-item" data-tab="chat"><span class="icon">💬</span> Чат с ИИ</button>
     <button class="nav-item" data-tab="optimization"><span class="icon">⚡</span> HamzOptimization</button>
   </div>
 </aside>
@@ -600,7 +516,6 @@
           <li><span class="feat-icon">₽</span><div><b>Учёт</b> — доходы и расходы с автоматическим подсчётом итога</div></li>
           <li><span class="feat-icon">🍌</span><div><b>HamzAim</b> — 3D-тир от первого лица с бананом в руках</div></li>
           <li><span class="feat-icon">🎯</span><div><b>HamzTrack</b> — 3D-тренажёр наведения: зелёная мишень краснеет под прицелом</div></li>
-          <li><span class="feat-icon">💬</span><div><b>Чат с ИИ</b> — бесплатный помощник без API-ключа</div></li>
         </ul>
       </div>
       <div class="card">
@@ -849,43 +764,29 @@
       </div>
     </section>
 
-    <section class="panel" id="panel-chat" draggable="true">
+    <section class="panel" id="panel-optimization" draggable="true">
       <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
-      <div class="card chat-card">
-        <div class="chat-header">
-          <h2>💬 Чат с ИИ</h2>
-          <button id="chatClearBtn" class="btn" title="Очистить историю">Очистить</button>
-        </div>
-        <div class="chat-messages" id="chatMessages"></div>
-        <div class="chat-input-row">
-          <textarea id="chatInput" class="chat-input" placeholder="Напиши сообщение... (Enter — отправить, Shift+Enter — новая строка)"></textarea>
-          <button id="chatSendBtn" class="btn primary" style="padding: 14px 22px;">Отправить</button>
-        </div>
+      <div class="card opt-hero">
+        <div class="opt-hero-icon">⚡</div>
+        <h2 class="opt-hero-title">HamzOptimization</h2>
+        <p class="opt-hero-sub">Ускорь свой компьютер с помощью HamzOptimization</p>
+      </div>
+      <div class="card">
+        <h2>Зачем нужна оптимизация?</h2>
+        <p class="home-text">HamzOptimization — это лучший и самый безопасный инструмент для оптимизации своего компьютера, наша оптимизация поможет вашему компьютеру дать максимальную производительность без рисков для устройства. Наша оптимизация может помочь вам убрать фризы, освободить оперативную память, удалить лишние базовые программы вашей OC</p>
+        <ul class="home-features" style="margin-top:20px">
+          <li><span class="feat-icon">🚀</span><div><b>Комьютер работает быстрее</b> - меньше времени ожидания, пока всё загрузится</div></li>
+          <li><span class="feat-icon">📱</span><div><b>Не загружает компьютер лишними процессами</b> — вкладки переключаются плавно, комьютер работает как часы</div></li>
+          <li><span class="feat-icon">🔋</span><div><b>Не вредит компьютеру</b> — оптимизация не вредит состоянию и безопасности компьютера</div></li>
+          <li><span class="feat-icon">💾</span><div><b>Оптимизрует фоновые процессы</b> — освобождает оперативную память для максимальной производительности</div></li>
+        </ul>
+      </div>
+      <div class="card opt-download-card">
+        <h2>Скачать папку с файлами</h2>
+        <p class="home-text" style="margin-bottom:24px">Нажми кнопку — скачается ZIP-архив с папкой <code>HamzOptimization/</code>. Внутри: инструкция, и файлы оптимизации. ВАЖНО: ПРОЧИТАЙТЕ ИНСТРУКЦИИ ПЕРЕД ЗАПУСКОМ ФАЙЛОВ.</p>
+        <button id="downloadOptBtn" class="btn primary opt-download-btn">⬇️ Скачать папку (ZIP)</button>
       </div>
     </section>
-    <section class="panel" id="panel-optimization" draggable="true">
-  <div class="drag-handle">☰ Перетащите, чтобы изменить порядок</div>
-  <div class="card opt-hero">
-    <div class="opt-hero-icon">⚡</div>
-    <h2 class="opt-hero-title">HamzOptimization</h2>
-    <p class="opt-hero-sub">Ускорь свой компьютер с помощью HamzOptimization</p>
-  </div>
-  <div class="card">
-    <h2>Зачем нужна оптимизация?</h2>
-    <p class="home-text">HamzOptimization — это лучший и самый безопасный инструмент для оптимизации своего компьютера, наша оптимизация поможет вашему компьютеру дать максимальную производительность без рисков для устройства. Наша оптимизация может помочь вам убрать фризы, освободить оперативную память, удалить лишние базовые программы вашей OC</p>
-    <ul class="home-features" style="margin-top:20px">
-      <li><span class="feat-icon">🚀</span><div><b>Комьютер работает быстрее</b> - меньше времени ожидания, пока всё загрузится</div></li>
-      <li><span class="feat-icon">📱</span><div><b>Не загружает компьютер лишними процессами</b> — вкладки переключаются плавно, комьютер работает как часы</div></li>
-      <li><span class="feat-icon">🔋</span><div><b>Не вредит компьютеру</b> — оптимизация не вредит состоянию и безопасности компьютера</div></li>
-      <li><span class="feat-icon">💾</span><div><b>Оптимизрует фоновые процессы</b> — освобождает оперативную память для максимальной производительности</div></li>
-    </ul>
-  </div>
-  <div class="card opt-download-card">
-    <h2>Скачать папку с файлами</h2>
-    <p class="home-text" style="margin-bottom:24px">Нажми кнопку — скачается ZIP-архив с папкой <code>HamzOptimization/</code>. Внутри: инструкция, и файлы оптимизации. ВАЖНО: ПРОЧИТАЙТЕ ИНСТРУКЦИИ ПЕРЕД ЗАПУСКОМ ФАЙЛОВ.</p>
-    <button id="downloadOptBtn" class="btn primary opt-download-btn">⬇️ Скачать папку (ZIP)</button>
-  </div>
-</section>
   </div>
 </div>
 
@@ -954,7 +855,6 @@
 </div>
 
 <div class="toast-wrap" id="toastWrap"></div>
-
 <script>
 (function(){
   'use strict';
@@ -1937,60 +1837,6 @@
     }, 1200);
   });
 
-  async function chatSend() {
-    if (chatBusy) return;
-    const text = chatInput.value.trim();
-    if (!text) return;
-    chatInput.value = '';
-    chatInput.style.height = 'auto';
-    chatAddMessage('user', text);
-    chatBusy = true;
-    chatSendBtn.disabled = true;
-    chatShowTyping();
-
-    try {
-      const messages = [
-        { role: 'system', content: CHAT_SYSTEM },
-        ...chatHistory.slice(-30)
-      ];
-
-      // ИСПОЛЬЗУЕМ LLM7.io (CORS открыт, ключ не нужен, высокие лимиты)
-      const response = await fetch('https://api.llm7.io/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer unused' // Ключ не требуется, но заголовок обязателен
-        },
-        body: JSON.stringify({
-          model: 'gemma4:31b', // Быстрая и умная модель
-          messages: messages,
-          temperature: 0.7,
-          max_tokens: 1500
-        })
-      });
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-
-      const data = await response.json();
-      let reply = data?.choices?.[0]?.message?.content;
-
-      if (!reply || !reply.trim()) {
-        reply = 'Не удалось получить ответ от ИИ. Попробуйте переформулировать вопрос.';
-      }
-
-      chatHideTyping();
-      chatAddMessage('assistant', reply.trim());
-    } catch (e) {
-      console.error('Ошибка LLM7.io:', e);
-      chatHideTyping();
-      chatAddMessage('assistant', 'Ошибка запроса: ' + (e.message || e) + '. Попробуйте отправить сообщение еще раз.');
-    } finally {
-      chatBusy = false;
-      chatSendBtn.disabled = false;
-    }
-  }
 
   chatSendBtn.addEventListener('click', chatSend);
   chatInput.addEventListener('keydown', (e) => {
