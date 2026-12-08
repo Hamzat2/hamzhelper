@@ -1948,30 +1948,36 @@ async function chatSend() {
   chatShowTyping();
 
   try {
-    let reply = null;
-
-    // ИНИЦИАЛИЗИРУЕМ PUTER.JS
     if (typeof puter === 'undefined') {
       throw new Error('Puter.js не загружен. Проверьте подключение скрипта в HTML.');
     }
 
-    // Отправляем запрос через Puter.js
-    // Используем модель gemini-2.5-flash, она быстрая и умная
-    const response = await puter.ai.chat(text, {
-      model: 'google/gemini-2.5-flash',
-      systemPrompt: CHAT_SYSTEM
+    // Формируем историю сообщений правильно
+    const messages = [
+      { role: 'system', content: CHAT_SYSTEM },
+      ...chatHistory.slice(-30)
+    ];
+
+    const response = await puter.ai.chat(messages, {
+      model: 'google/gemini-2.5-flash'
     });
 
-    if (response && response.trim()) {
-      reply = response.trim();
+    let reply = '';
+    // Проверяем формат ответа
+    if (typeof response === 'string') {
+      reply = response;
+    } else if (response && response.message && response.message.content) {
+      reply = response.message.content;
+    } else if (response && response.text) {
+      reply = response.text;
     }
 
-    if (!reply) {
+    if (!reply || !reply.trim()) {
       reply = 'Не удалось получить ответ от ИИ. Попробуйте переформулировать вопрос.';
     }
 
     chatHideTyping();
-    chatAddMessage('assistant', reply);
+    chatAddMessage('assistant', reply.trim());
   } catch (e) {
     console.error('Ошибка Puter.js:', e);
     chatHideTyping();
