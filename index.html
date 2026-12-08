@@ -1830,7 +1830,7 @@
   renderMoney();
 
   /* ========== ЧАТ С ИИ ========== */
- const chatMessagesEl = document.getElementById('chatMessages');
+const chatMessagesEl = document.getElementById('chatMessages');
 const chatInput = document.getElementById('chatInput');
 const chatSendBtn = document.getElementById('chatSendBtn');
 const chatClearBtn = document.getElementById('chatClearBtn');
@@ -1854,8 +1854,8 @@ const CHAT_SYSTEM = `Ты — HamzHelper AI, умный и дружелюбны�
 - Если нужно уточнение — задай один короткий вопрос.
 - Ты умеешь: программировать, объяснять, переводить, считать, писать тексты, решать задачи, помогать с планами.`;
 
-// DeepSeek пробуем первым. Если он недоступен, код автоматически переключится на openai или mistral.
-const CHAT_MODELS = ['deepseek', 'openai', 'mistral'];
+// Модели AI Horde. Начинаем с самой умной, при ошибке пробуем следующие.
+const CHAT_MODELS = ['koboldai/llama-3.3-70b', 'meta-llama/llama-3.3-70b', 'mistralai/mistral-nemo-12b'];
 
 function saveChat() {
   if (chatHistory.length > 100) chatHistory = chatHistory.slice(-100);
@@ -1955,16 +1955,18 @@ async function chatSend() {
 
     for (const model of CHAT_MODELS) {
       try {
-        // ИСПОЛЬЗУЕМ БЕСПЛАТНЫЙ ЭНДПОИНТ БЕЗ АВТОРИЗАЦИИ
-        const resp = await fetch('https://text.pollinations.ai/openai', {
+        // ИСПОЛЬЗУЕМ БЕСПЛАТНЫЙ ЭНДПОИНТ AI HORDE (АНОНИМНЫЙ КЛЮЧ)
+        const resp = await fetch('https://oai.aihorde.net/v1/chat/completions', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer 0000000000' // Анонимный ключ
+          },
           body: JSON.stringify({
             model,
             messages,
             temperature: 0.7,
-            private: true,
-            referrer: 'hamzhelper'
+            max_tokens: 1000
           })
         });
         
@@ -1977,20 +1979,6 @@ async function chatSend() {
         }
       } catch(err) {
         console.error(`Сетевая ошибка с моделью ${model}:`, err);
-      }
-    }
-
-    // Резервный запрос через GET (на случай, если POST не сработал)
-    if (!reply) {
-      try {
-        const url = 'https://text.pollinations.ai/' + encodeURIComponent(text) + '?model=openai&referrer=hamzhelper';
-        const resp = await fetch(url);
-        if (resp.ok) {
-          const txt = await resp.text();
-          if (txt && txt.trim()) reply = txt.trim();
-        }
-      } catch(err) {
-        console.error('Сетевая ошибка в резервном запросе:', err);
       }
     }
 
