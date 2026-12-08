@@ -1854,7 +1854,7 @@
 - Если нужно уточнение — задай один короткий вопрос.
 - Ты умеешь: программировать, объяснять, переводить, считать, писать тексты, решать задачи, помогать с планами.`;
 
-  const CHAT_MODELS = ['openai-large', 'openai', 'mistral', 'deepseek'];
+const CHAT_MODELS = ['deepseek', 'openai', 'mistral', 'openai-large'];
 
   function saveChat() {
     if (chatHistory.length > 100) chatHistory = chatHistory.slice(-100);
@@ -1953,7 +1953,7 @@
 
       for (const model of CHAT_MODELS) {
         try {
-          const resp = await fetch('https://text.pollinations.ai/openai', {
+          const resp = await fetch('https://gen.pollinations.ai/v1/chat/completions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -1974,7 +1974,7 @@
 
       if (!reply) {
         try {
-          const url = 'https://text.pollinations.ai/' + encodeURIComponent(text) + '?model=openai&referrer=hamzhelper';
+          const url = 'https://gen.pollinations.ai/v1/' + encodeURIComponent(text) + '?model=openai&referrer=hamzhelper';
           const resp = await fetch(url);
           if (resp.ok) {
             const txt = await resp.text();
