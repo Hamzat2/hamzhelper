@@ -1854,8 +1854,12 @@ const CHAT_SYSTEM = `Ты — HamzHelper AI, умный и дружелюбны�
 - Если нужно уточнение — задай один короткий вопрос.
 - Ты умеешь: программировать, объяснять, переводить, считать, писать тексты, решать задачи, помогать с планами.`;
 
-// Модели AI Horde. Начинаем с самой умной, при ошибке пробуем следующие.
-const CHAT_MODELS = ['koboldai/llama-3.3-70b', 'meta-llama/llama-3.3-70b', 'mistralai/mistral-nemo-12b'];
+// АКТУАЛЬНЫЕ И БЫСТРЫЕ МОДЕЛИ AI HORDE (с наименьшей очередью на момент проверки)
+const CHAT_MODELS = [
+  'koboldcpp/Apertus-v1.5-8B',
+  'koboldcpp/G4-MeroMero-26B-A4B-it-uncensored-heretic',
+  'koboldcpp/Cydonia-24B-v4zg-Q4_K_M'
+];
 
 function saveChat() {
   if (chatHistory.length > 100) chatHistory = chatHistory.slice(-100);
@@ -1955,12 +1959,12 @@ async function chatSend() {
 
     for (const model of CHAT_MODELS) {
       try {
-        // ИСПОЛЬЗУЕМ БЕСПЛАТНЫЙ ЭНДПОИНТ AI HORDE (АНОНИМНЫЙ КЛЮЧ)
+        // ИСПОЛЬЗУЕМ ПРАВИЛЬНЫЙ ЭНДПОИНТ И АНОНИМНЫЙ КЛЮЧ
         const resp = await fetch('https://oai.aihorde.net/v1/chat/completions', {
           method: 'POST',
           headers: { 
             'Content-Type': 'application/json',
-            'Authorization': 'Bearer 0000000000' // Анонимный ключ
+            'Authorization': 'Bearer 0000000000' // Анонимный доступ
           },
           body: JSON.stringify({
             model,
@@ -1974,6 +1978,8 @@ async function chatSend() {
           const data = await resp.json();
           const r = data?.choices?.[0]?.message?.content;
           if (r && r.trim()) { reply = r.trim(); break; }
+        } else if (resp.status === 429) {
+          console.warn(`Модель ${model} перегружена (429). Пробую следующую...`);
         } else {
           console.warn(`Модель ${model} вернула ошибку: ${resp.status}`);
         }
@@ -1982,7 +1988,9 @@ async function chatSend() {
       }
     }
 
-    if (!reply) reply = 'Не удалось получить ответ от ИИ. Проверьте подключение к интернету и попробуйте ещё раз.';
+    if (!reply) {
+      reply = 'Все доступные модели сейчас перегружены (очередь). Пожалуйста, подожди 10–15 секунд и попробуй снова.';
+    }
 
     chatHideTyping();
     chatAddMessage('assistant', reply);
