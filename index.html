@@ -1831,20 +1831,21 @@
   renderMoney();
 
   /* ========== ЧАТ С ИИ ========== */
-const chatMessagesEl = document.getElementById('chatMessages');
-const chatInput = document.getElementById('chatInput');
-const chatSendBtn = document.getElementById('chatSendBtn');
-const chatClearBtn = document.getElementById('chatClearBtn');
+  /* ========== ЧАТ С ИИ ========== */
+  const chatMessagesEl = document.getElementById('chatMessages');
+  const chatInput = document.getElementById('chatInput');
+  const chatSendBtn = document.getElementById('chatSendBtn');
+  const chatClearBtn = document.getElementById('chatClearBtn');
 
-const BOT_AVATAR_HTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="3"/><circle cx="9" cy="14" r="1.3" fill="#fff" stroke="none"/><circle cx="15" cy="14" r="1.3" fill="#fff" stroke="none"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1.2" fill="#fff"/></svg>`;
-const COPY_ICON = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-const CHECK_ICON = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+  const BOT_AVATAR_HTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="3"/><circle cx="9" cy="14" r="1.3" fill="#fff" stroke="none"/><circle cx="15" cy="14" r="1.3" fill="#fff" stroke="none"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1.2" fill="#fff"/></svg>`;
+  const COPY_ICON = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  const CHECK_ICON = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
 
-let chatHistory = [];
-try { chatHistory = JSON.parse(localStorage.getItem('hamzat.chat')) || []; } catch(_) { chatHistory = []; }
-let chatBusy = false;
+  let chatHistory = [];
+  try { chatHistory = JSON.parse(localStorage.getItem('hamzat.chat')) || []; } catch(_) { chatHistory = []; }
+  let chatBusy = false;
 
-const CHAT_SYSTEM = `Ты — HamzHelper AI, умный и дружелюбный ассистент.
+  const CHAT_SYSTEM = `Ты — HamzHelper AI, умный и дружелюбный ассистент.
 Правила:
 - Отвечай на русском языке (если пользователь не попросил другой).
 - Думай перед ответом: если вопрос сложный — разбей задачу на шаги.
@@ -1855,166 +1856,167 @@ const CHAT_SYSTEM = `Ты — HamzHelper AI, умный и дружелюбны�
 - Если нужно уточнение — задай один короткий вопрос.
 - Ты умеешь: программировать, объяснять, переводить, считать, писать тексты, решать задачи, помогать с планами.`;
 
-function saveChat() {
-  if (chatHistory.length > 100) chatHistory = chatHistory.slice(-100);
-  try { localStorage.setItem('hamzat.chat', JSON.stringify(chatHistory)); } catch(_) {}
-}
+  function saveChat() {
+    if (chatHistory.length > 100) chatHistory = chatHistory.slice(-100);
+    try { localStorage.setItem('hamzat.chat', JSON.stringify(chatHistory)); } catch(_) {}
+  }
 
-function chatRender() {
-  chatMessagesEl.innerHTML = chatHistory.map((m, i) => {
-    const isUser = m.role === 'user';
-    const cls = isUser ? 'user' : 'bot';
-    const avatarCls = isUser ? 'chat-avatar' : 'chat-avatar bot-avatar';
-    const avatarHtml = isUser ? '🧑' : BOT_AVATAR_HTML;
-    return `<div class="chat-msg ${cls}">
-      <div class="${avatarCls}">${avatarHtml}</div>
-      <div class="chat-bubble">
-        <span class="chat-text">${escapeHtml(m.content)}</span>
-        <button class="chat-copy-btn" data-copy="${i}" title="Копировать текст">${COPY_ICON}</button>
-      </div>
-    </div>`;
-  }).join('');
-  chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
-}
+  function chatRender() {
+    chatMessagesEl.innerHTML = chatHistory.map((m, i) => {
+      const isUser = m.role === 'user';
+      const cls = isUser ? 'user' : 'bot';
+      const avatarCls = isUser ? 'chat-avatar' : 'chat-avatar bot-avatar';
+      const avatarHtml = isUser ? '🧑' : BOT_AVATAR_HTML;
+      return `<div class="chat-msg ${cls}">
+        <div class="${avatarCls}">${avatarHtml}</div>
+        <div class="chat-bubble">
+          <span class="chat-text">${escapeHtml(m.content)}</span>
+          <button class="chat-copy-btn" data-copy="${i}" title="Копировать текст">${COPY_ICON}</button>
+        </div>
+      </div>`;
+    }).join('');
+    chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+  }
 
-function chatAddMessage(role, content) {
-  chatHistory.push({ role, content });
-  saveChat();
-  chatRender();
-}
+  function chatAddMessage(role, content) {
+    chatHistory.push({ role, content });
+    saveChat();
+    chatRender();
+  }
 
-function chatShowTyping() {
-  const el = document.createElement('div');
-  el.className = 'chat-msg bot';
-  el.id = 'chatTyping';
-  el.innerHTML = `<div class="chat-avatar bot-avatar">${BOT_AVATAR_HTML}</div>
-    <div class="chat-bubble"><span class="chat-typing"><span></span><span></span><span></span></span></div>`;
-  chatMessagesEl.appendChild(el);
-  chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
-}
+  function chatShowTyping() {
+    const el = document.createElement('div');
+    el.className = 'chat-msg bot';
+    el.id = 'chatTyping';
+    el.innerHTML = `<div class="chat-avatar bot-avatar">${BOT_AVATAR_HTML}</div>
+      <div class="chat-bubble"><span class="chat-typing"><span></span><span></span><span></span></span></div>`;
+    chatMessagesEl.appendChild(el);
+    chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+  }
 
-function chatHideTyping() {
-  const el = document.getElementById('chatTyping');
-  if (el) el.remove();
-}
+  function chatHideTyping() {
+    const el = document.getElementById('chatTyping');
+    if (el) el.remove();
+  }
 
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch(_) {
+  async function copyText(text) {
     try {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      const ok = document.execCommand('copy');
-      ta.remove();
-      return ok;
-    } catch(_) { return false; }
-  }
-}
-
-chatMessagesEl.addEventListener('click', async (e) => {
-  const btn = e.target.closest('[data-copy]');
-  if (!btn) return;
-  e.stopPropagation();
-  const idx = parseInt(btn.dataset.copy, 10);
-  const msg = chatHistory[idx];
-  if (!msg) return;
-  const ok = await copyText(msg.content);
-  if (!ok) return;
-  const orig = btn.innerHTML;
-  btn.innerHTML = CHECK_ICON;
-  btn.style.color = '#3ecb66';
-  setTimeout(() => {
-    btn.innerHTML = orig;
-    btn.style.color = '';
-  }, 1200);
-});
-
-async function chatSend() {
-  if (chatBusy) return;
-  const text = chatInput.value.trim();
-  if (!text) return;
-  chatInput.value = '';
-  chatInput.style.height = 'auto';
-  chatAddMessage('user', text);
-  chatBusy = true;
-  chatSendBtn.disabled = true;
-  chatShowTyping();
-
-  try {
-    if (typeof puter === 'undefined') {
-      throw new Error('Puter.js не загружен. Проверьте подключение скрипта в HTML.');
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch(_) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+      } catch(_) { return false; }
     }
-
-    // Формируем историю сообщений правильно
-    const messages = [
-      { role: 'system', content: CHAT_SYSTEM },
-      ...chatHistory.slice(-30)
-    ];
-
-    const response = await puter.ai.chat(messages, {
-      model: 'google/gemini-2.5-flash'
-    });
-
-    let reply = '';
-    // Проверяем формат ответа
-    if (typeof response === 'string') {
-      reply = response;
-    } else if (response && response.message && response.message.content) {
-      reply = response.message.content;
-    } else if (response && response.text) {
-      reply = response.text;
-    }
-
-    if (!reply || !reply.trim()) {
-      reply = 'Не удалось получить ответ от ИИ. Попробуйте переформулировать вопрос.';
-    }
-
-    chatHideTyping();
-    chatAddMessage('assistant', reply.trim());
-  } catch (e) {
-    console.error('Ошибка Puter.js:', e);
-    chatHideTyping();
-    chatAddMessage('assistant', 'Ошибка запроса: ' + (e.message || e));
-  } finally {
-    chatBusy = false;
-    chatSendBtn.disabled = false;
   }
-}
 
-chatSendBtn.addEventListener('click', chatSend);
-chatInput.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' && !e.shiftKey) {
-    e.preventDefault();
-    chatSend();
-  }
-});
-chatInput.addEventListener('input', () => {
-  chatInput.style.height = 'auto';
-  chatInput.style.height = Math.min(140, chatInput.scrollHeight) + 'px';
-});
-
-chatClearBtn.addEventListener('click', () => {
-  if (!confirm('Очистить всю историю чата?')) return;
-  chatHistory = [];
-  saveChat();
-  chatRender();
-});
-
-if (chatHistory.length === 0) {
-  chatHistory.push({
-    role: 'assistant',
-    content: 'Привет! Я — умный ИИ-помощник HamzHelper. Могу помочь с учёбой, кодом, текстами, планами и чем угодно ещё. Спрашивай! 🤖'
+  chatMessagesEl.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    e.stopPropagation();
+    const idx = parseInt(btn.dataset.copy, 10);
+    const msg = chatHistory[idx];
+    if (!msg) return;
+    const ok = await copyText(msg.content);
+    if (!ok) return;
+    const orig = btn.innerHTML;
+    btn.innerHTML = CHECK_ICON;
+    btn.style.color = '#3ecb66';
+    setTimeout(() => {
+      btn.innerHTML = orig;
+      btn.style.color = '';
+    }, 1200);
   });
-  saveChat();
-}
-chatRender();
+
+  async function chatSend() {
+    if (chatBusy) return;
+    const text = chatInput.value.trim();
+    if (!text) return;
+    chatInput.value = '';
+    chatInput.style.height = 'auto';
+    chatAddMessage('user', text);
+    chatBusy = true;
+    chatSendBtn.disabled = true;
+    chatShowTyping();
+
+    try {
+      const messages = [
+        { role: 'system', content: CHAT_SYSTEM },
+        ...chatHistory.slice(-30)
+      ];
+
+      // ИСПОЛЬЗУЕМ БЕСПЛАТНЫЙ ЭНДПОИНТ KeylessAI
+      const response = await fetch('https://keylessai.thryx.workers.dev/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          model: 'auto/free',
+          messages: messages,
+          temperature: 0.7
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      let reply = data?.choices?.[0]?.message?.content;
+
+      if (!reply || !reply.trim()) {
+        reply = 'Не удалось получить ответ от ИИ. Попробуйте переформулировать вопрос.';
+      }
+
+      chatHideTyping();
+      chatAddMessage('assistant', reply.trim());
+    } catch (e) {
+      console.error('Ошибка KeylessAI:', e);
+      chatHideTyping();
+      chatAddMessage('assistant', 'Ошибка запроса: ' + (e.message || e));
+    } finally {
+      chatBusy = false;
+      chatSendBtn.disabled = false;
+    }
+  }
+
+  chatSendBtn.addEventListener('click', chatSend);
+  chatInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      chatSend();
+    }
+  });
+  chatInput.addEventListener('input', () => {
+    chatInput.style.height = 'auto';
+    chatInput.style.height = Math.min(140, chatInput.scrollHeight) + 'px';
+  });
+
+  chatClearBtn.addEventListener('click', () => {
+    if (!confirm('Очистить всю историю чата?')) return;
+    chatHistory = [];
+    saveChat();
+    chatRender();
+  });
+
+  if (chatHistory.length === 0) {
+    chatHistory.push({
+      role: 'assistant',
+      content: 'Привет! Я — умный ИИ-помощник HamzHelper. Могу помочь с учёбой, кодом, текстами, планами и чем угодно ещё. Спрашивай! 🤖'
+    });
+    saveChat();
+  }
+  chatRender();
   /* ============================================================
      ОБЩИЙ 3D-МОДУЛЬ
   ============================================================ */
