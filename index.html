@@ -1854,12 +1854,18 @@ const CHAT_SYSTEM = `Ты — HamzHelper AI, умный и дружелюбны�
 - Если нужно уточнение — задай один короткий вопрос.
 - Ты умеешь: программировать, объяснять, переводить, считать, писать тексты, решать задачи, помогать с планами.`;
 
-// АКТУАЛЬНЫЕ И БЫСТРЫЕ МОДЕЛИ AI HORDE (с наименьшей очередью на момент проверки)
-const CHAT_MODELS = [
-  'koboldcpp/Apertus-v1.5-8B',
-  'koboldcpp/G4-MeroMero-26B-A4B-it-uncensored-heretic',
-  'koboldcpp/Cydonia-24B-v4zg-Q4_K_M'
-];
+// Вспомогательная функция для запросов с таймаутом (чтобы не висело вечно)
+async function fetchWithTimeout(resource, options = {}) {
+  const { timeout = 15000 } = options; // 15 секунд
+  const controller = new AbortController();
+  const id = setTimeout(() => controller.abort(), timeout);
+  const response = await fetch(resource, {
+    ...options,
+    signal: controller.signal
+  });
+  clearTimeout(id);
+  return response;
+}
 
 function saveChat() {
   if (chatHistory.length > 100) chatHistory = chatHistory.slice(-100);
@@ -1957,39 +1963,54 @@ async function chatSend() {
     const messages = [{ role: 'system', content: CHAT_SYSTEM }, ...chatHistory.slice(-30)];
     let reply = null;
 
-    for (const model of CHAT_MODELS) {
+    // СПИСОК СЕРВЕРОВ И МОДЕЛЕЙ (от быстрых к медленным)
+    const providers = [
+      { 
+        name: 'MangaAI', 
+        url: 'https://api.mangaai.mangoi.in/v1/chat/completions', 
+        model: 'deepseek-r1', 
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer any' } 
+      },
+      { 
+        name: 'AI Horde (Apertus)', 
+        url: 'https://oai.aihorde.net/v1/chat/completions', 
+        model: 'koboldcpp/Apertus-v1.5-8B', 
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer 0000000000' } 
+      }
+    ];
+
+    for (const p of providers) {
       try {
-        // ИСПОЛЬЗУЕМ ПРАВИЛЬНЫЙ ЭНДПОИНТ И АНОНИМНЫЙ КЛЮЧ
-        const resp = await fetch('https://oai.aihorde.net/v1/chat/completions', {
+        console.log(`[Попытка] Запрос к ${p.name} (${p.model})...`);
+        
+        const resp = await fetchWithTimeout(p.url, {
           method: 'POST',
-          headers: { 
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer 0000000000' // Анонимный доступ
-          },
+          headers: p.headers,
           body: JSON.stringify({
-            model,
+            model: p.model,
             messages,
             temperature: 0.7,
             max_tokens: 1000
-          })
+          }),
+          timeout: 15000 // Ждем не больше 15 секунд
         });
         
         if (resp.ok) {
           const data = await resp.json();
           const r = data?.choices?.[0]?.message?.content;
-          if (r && r.trim()) { reply = r.trim(); break; }
-        } else if (resp.status === 429) {
-          console.warn(`Модель ${model} перегружена (429). Пробую следующую...`);
-        } else {
-          console.warn(`Модель ${model} вернула ошибку: ${resp.status}`);
+          if (r && r.trim()) { 
+            reply = r.trim(); 
+            console.log(`[Успех] Ответ получен от ${p.name}`);
+            break; 
+          }
         }
       } catch(err) {
-        console.error(`Сетевая ошибка с моделью ${model}:`, err);
+        console.warn(`[Ошибка] ${p.name}: ${err.name === 'AbortError' ? 'Таймаут' : err.message}`);
       }
     }
 
     if (!reply) {
-      reply = 'Все доступные модели сейчас перегружены (очередь). Пожалуйста, подожди 10–15 секунд и попробуй снова.';
+      reply = 'Извините, все доступные бесплатные серверы сейчас перегружены. Пожалуйста, попробуйте отправить сообщение еще раз через 10-15 секунд.';
     }
 
     chatHideTyping();
